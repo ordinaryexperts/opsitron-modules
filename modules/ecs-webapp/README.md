@@ -236,10 +236,12 @@ The module creates an SSM parameter for the container image tag (`/{name}-{envir
 | `worker_task_memory` | Worker memory (MiB) | `number` | `512` | no |
 | `worker_desired_count` | Worker task count | `number` | `1` | no |
 | `worker_stop_timeout` | Seconds between SIGTERM and SIGKILL for the worker container (2-120; `null` = ECS default of 30) | `number` | `null` | no |
-| `log_retention_days` | Log retention days | `number` | `30` | no |
+| `log_retention_days` | Log retention days | `number` | `365` | no |
+| `log_kms_key_arn` | KMS key ARN for the module's CloudWatch log groups (`""` = AWS-managed encryption) | `string` | `""` | no |
 | `tags` | Resource tags | `map(string)` | `{}` | no |
 | `ssl_policy` | ALB SSL policy | `string` | `"ELBSecurityPolicy-TLS13-1-2-2021-06"` | no |
 | `enable_deletion_protection` | Deletion protection | `bool` | `false` | no |
+| `alb_access_logs` | ALB access logs: `{ bucket, prefix = optional }` (`null` = off). The bucket policy must allow Elastic Load Balancing to write | `object` | `null` | no |
 
 ## Outputs
 

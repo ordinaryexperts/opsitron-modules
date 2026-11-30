@@ -418,6 +418,20 @@ variable "ssl_policy" {
   default     = "ELBSecurityPolicy-TLS13-1-2-2021-06"
 }
 
+variable "alb_access_logs" {
+  description = "Write ALB access logs to this S3 bucket (and optional key prefix). null (the default) leaves access logs off. The bucket policy must let Elastic Load Balancing write to it, as the Landing Zone Accelerator's central ELB access log bucket does."
+  type = object({
+    bucket = string
+    prefix = optional(string)
+  })
+  default = null
+
+  validation {
+    condition     = var.alb_access_logs == null || try(length(var.alb_access_logs.bucket) > 0, false)
+    error_message = "alb_access_logs.bucket must be a bucket name."
+  }
+}
+
 variable "enable_deletion_protection" {
   description = "Enable deletion protection (auto-enabled for prod environments regardless of this setting)"
   type        = bool

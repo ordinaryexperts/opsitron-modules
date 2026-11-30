@@ -2,6 +2,14 @@
 
 All notable changes to this module are documented in this file.
 
+## [2.14.0] - 2026-11-29
+
+### Added
+- `alb_access_logs` variable (`object({ bucket = string, prefix = optional(string) })`, default `null`). When set, the ALB writes access logs to that bucket under the prefix (`access_logs { enabled = true }`). The bucket policy must let Elastic Load Balancing write to it; the Landing Zone Accelerator's central `lza-elb-access-logs-*` bucket does. Environments whose ALB access logs were turned on outside Terraform can now keep them: before this, every plan for such an environment proposed turning them off. **Existing callers are unchanged:** with `null` the ALB has no `access_logs` block, as before.
+
+### Fixed
+- README: `log_retention_days` defaults to 365 (since 2.8.0), and `log_kms_key_arn` is listed.
+
 ## [2.13.0] - 2026-10-31
 
 ### Added

@@ -11,6 +11,16 @@ resource "aws_lb" "main" {
 
   enable_deletion_protection = var.enable_deletion_protection || local.is_prod
 
+  # Without a block the ALB's access logs are off, as before 2.14.0.
+  dynamic "access_logs" {
+    for_each = var.alb_access_logs == null ? [] : [var.alb_access_logs]
+    content {
+      enabled = true
+      bucket  = access_logs.value.bucket
+      prefix  = access_logs.value.prefix
+    }
+  }
+
   tags = merge(local.common_tags, {
     Name = "${local.name_prefix}-alb"
   })
